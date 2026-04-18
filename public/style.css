@@ -408,3 +408,65 @@ footer {
     color: white;
     padding: 15px;
 }
+
+/* ================= SAFE MOBILE FIX ================= */
+@media (max-width: 768px) {
+
+    /* NAVBAR FIX */
+    .container {
+        flex-direction: column;
+        height: auto;
+        padding: 15px 10px;
+    }
+
+    nav {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav a {
+        margin: 8px 0;
+    }
+
+    /* HERO TEXT FIX */
+    .hero-content h2 {
+        font-size: 28px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+    }
+
+    /* SERVICES FIX */
+    .service-box {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        width: 90%;
+        margin-bottom: 15px;
+    }
+
+    /* GALLERY FIX */
+    .gallery img {
+        width: 90%;
+    }
+
+    /* TESTIMONIAL FIX */
+    .test-box {
+        width: 90%;
+    }
+
+    /* CONTACT FIX */
+    .contact-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .contact-info,
+    .contact-form {
+        width: 90%;
+    }
+}
