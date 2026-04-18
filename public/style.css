@@ -1,5 +1,10 @@
 @charset "UTF-8";
 
+/* GLOBAL ANIMATION */
+* {
+    transition: all 0.3s ease-in-out;
+}
+
 /* ================= BODY ================= */
 body {
     margin: 0;
@@ -17,8 +22,9 @@ header {
     position: fixed;
     top: 0;
     width: 100%;
-    background: rgba(0, 0, 0, 0.85);
-    backdrop-filter: blur(10px);
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
     z-index: 1000;
 }
 
@@ -67,6 +73,160 @@ nav a:hover {
     color: #ff4d88;
 }
 
+/* ================= PREMIUM TRUST SECTION ================= */
+.trust {
+    height: 200px;
+    background: url("images/trust.webp") no-repeat center/cover;
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* DARK OVERLAY */
+.trust::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+}
+
+/* TEXT */
+.trust-content {
+    position: relative;
+    color: white;
+    text-align: center;
+}
+
+.trust-content h3 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.trust-content p {
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+/* ================= HERO PREMIUM ================= */
+.hero {
+    height: 100vh;
+    background: url("images/hero.jpg") no-repeat center/cover;
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* DARK + GRADIENT OVERLAY */
+.hero-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        rgba(0,0,0,0.85),
+        rgba(0,0,0,0.0),
+        rgba(255,77,136,0.4)
+    );
+}
+
+/* CONTENT */
+.hero-content {
+    position: relative;
+    color: white;
+    text-align: center;
+    max-width: 700px;
+    z-index: 2;
+}
+
+/* TAGLINE */
+.tagline {
+    letter-spacing: 4px;
+    font-size: 12px;
+    color: #ffb3c6;
+    margin-bottom: 10px;
+}
+
+/* HEADING */
+.hero-content h1 {
+    font-size: 60px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+/* SUBTITLE */
+.subtitle {
+    font-size: 18px;
+    color: #ddd;
+    margin-bottom: 25px;
+}
+
+/* BUTTONS */
+.hero-buttons a {
+    padding: 12px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    margin: 8px;
+    font-size: 14px;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, #ff4d88, #ff1a66);
+    color: white;
+    box-shadow: 0 5px 20px rgba(255,77,136,0.5);
+}
+
+.secondary-btn {
+    border: 1px solid white;
+    color: white;
+}
+
+/* ================= TRUST STRIP ================= */
+.hero-trust {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+
+    padding: 15px;
+
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(8px);
+
+    color: white;
+    font-size: 14px;
+    z-index: 2;
+}
+
+/* HOVER EFFECT */
+.hero-trust div:hover {
+    color: #ff4d88;
+}
+
+/* ================= ANIMATION ================= */
+.hero-content {
+    animation: fadeUp 1.2s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 /* ================= HERO ================= */
 .hero {
     height: 100vh;
@@ -104,20 +264,36 @@ nav a:hover {
     margin-bottom: 20px;
 }
 
+.hero-content {
+    animation: fadeInUp 1.2s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 /* BUTTON */
 .hero button {
-    padding: 12px 30px;
-    background: #ff4d88;
+    padding: 14px 35px;
+    background: linear-gradient(135deg, #ff4d88, #ff1a66);
     border: none;
     color: white;
-    border-radius: 25px;
+    border-radius: 30px;
     cursor: pointer;
-    transition: 0.3s;
+    font-weight: 500;
+    box-shadow: 0 5px 20px rgba(255,77,136,0.4);
 }
 
 .hero button:hover {
-    background: #e6005c;
-    transform: scale(1.08);
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(255,77,136,0.6);
 }
 
 /* ================= SECTIONS ================= */
@@ -151,12 +327,38 @@ section {
     font-size: 14px;
 }
 
+#about {
+    position: relative;
+    background: url("images/trust.webp") center/cover no-repeat;
+    color: white;
+    padding: 100px 20px;
+}
+
+/* DARK OVERLAY */
+#about::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+}
+
+/* CONTENT ABOVE IMAGE */
+#about h2,
+#about p,
+.about-features {
+    position: relative;
+    z-index: 2;
+}
+
 /* ================= SERVICES ================= */
+
 .service-box {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 20px;
+    gap: 25px;
 }
+
 
 /* CARDS */
 .card {
@@ -176,7 +378,12 @@ section {
     overflow: hidden;
 
     transition: 0.3s;
+    
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.15);
 }
+
+
 
 /* OVERLAY */
 .card::before {
@@ -189,22 +396,44 @@ section {
     left: 0;
 }
 
+
+
 /* TEXT */
 .card h3,
 .card p {
     position: relative;
-    z-index: 1;
+    z-index: 2;
 }
 
+
 /* HOVER */
-.card:hover {
-    transform: translateY(-8px) scale(1.03);
+
+.badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: gold;
+    color: black;
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    z-index: 3;
 }
+
+
+
+.card:hover {
+    transform: translateY(-12px) scale(1.05);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
 
 /* IMAGES */
 .hair { background-image: url("images/haircut.png"); }
 .skin { background-image: url("images/facial.webp"); }
 .makeup { background-image: url("images/makeup.jpg"); }
+.nails { background-image: url("images/nails.webp"); }
+.spa { background-image: url("images/spa.webp"); }
 
 /* ================= GALLERY ================= */
 .gallery {
@@ -270,129 +499,76 @@ img {
     font-size: 16px;
 }
 
-/* ================= CONTACT ================= */
+/* ================= MODERN CONTACT ================= */
 #contact {
-    background: #fff0f5;
+    background: linear-gradient(135deg, #fff0f5, #ffe6ee);
+    padding-bottom: 100px;
 }
 
+/* GRID STYLE */
 .contact-container {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 25px;
+    margin-top: 40px;
 }
 
-/* LEFT */
-.contact-info {
+/* CARD */
+.contact-card {
     background: white;
-    padding: 20px;
-    width: 280px;
-    border-radius: 15px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-}
-
-/* RIGHT */
-.contact-form {
-    background: white;
-    padding: 20px;
-    width: 280px;
-    border-radius: 15px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-}
-
-/* INPUT */
-.contact-form input,
-.contact-form textarea {
-    width: 100%;
-    margin: 8px 0;
-    padding: 10px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
-}
-
-/* BUTTON */
-.contact-form button {
-    background: #ff4d88;
-    color: white;
-    padding: 10px;
-    border: none;
+    width: 260px;
+    padding: 25px;
     border-radius: 20px;
-    cursor: pointer;
-}
+    text-align: center;
 
-/* WHATSAPP BUTTON */
-.whatsapp-btn {
-    background: #25D366;
-    padding: 10px 20px;
-    border: none;
-    color: white;
-    border-radius: 20px;
-    cursor: pointer;
-}
-
-
-/* FORM GROUP */
-.input-group {
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 12px;
-}
-
-/* LABEL */
-.input-group label {
-    font-size: 13px;
-    margin-bottom: 5px;
-    color: #555;
-}
-
-/* INPUT */
-.contact-form input,
-.contact-form textarea {
-    width: 100%;
-    padding: 10px;
-
-    border-radius: 8px;
-    border: 1px solid #ddd;
-
-    outline: none;
-    font-size: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
     transition: 0.3s;
+    animation: fadeUp 1s ease;
 }
 
-/* FOCUS */
-.contact-form input:focus,
-.contact-form textarea:focus {
-    border-color: #ff4d88;
-    box-shadow: 0 0 5px rgba(255,77,136,0.3);
+/* ICON */
+.contact-card .icon {
+    font-size: 30px;
+    margin-bottom: 10px;
 }
 
-/* TEXTAREA */
-.contact-form textarea {
-    height: 90px;
-    resize: none;
+/* TEXT */
+.contact-card h3 {
+    margin: 10px 0;
+    color: #ff1a66;
 }
 
-/* BUTTON */
-.contact-form button {
-    margin-top: 10px;
-    padding: 12px;
+/* BUTTON LINK */
+.contact-card a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
 
     background: linear-gradient(135deg, #ff4d88, #ff1a66);
     color: white;
 
-    border: none;
     border-radius: 25px;
-
-    cursor: pointer;
-    transition: 0.3s;
+    text-decoration: none;
 }
 
-/* BUTTON HOVER */
-.contact-form button:hover {
-    transform: scale(1.05);
-    box-shadow: 0 5px 15px rgba(255,77,136,0.4);
+/* HOVER */
+.contact-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
 }
 
+/* ANIMATION */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 /* ================= FLOAT WHATSAPP ================= */
 .whatsapp {
     position: fixed;
@@ -408,11 +584,39 @@ img {
     box-shadow: 0 5px 15px rgba(0,0,0,0.2);
 }
 
-/* ================= FOOTER ================= */
+
+/* ================= PREMIUM FOOTER ================= */
 footer {
-    background: #111;
+    background: linear-gradient(135deg, #111, #1c1c1c);
     color: white;
-    padding: 15px;
+    text-align: center;
+    padding: 25px 15px;
+
+    position: relative;
+}
+
+/* LINE ABOVE FOOTER */
+footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 1px;
+    background: rgba(255,255,255,0.2);
+}
+
+/* TEXT */
+footer p {
+    margin: 5px 0;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+/* HOVER EFFECT */
+footer p:hover {
+    color: #ff4d88;
 }
 
 /* ================= SAFE MOBILE FIX ================= */
@@ -423,6 +627,24 @@ footer {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .hero-trust {
+        flex-direction: column;
+        gap: 5px;
+        font-size: 12px;
+        text-align: center;
+    }
 }
 
 nav a {
@@ -466,4 +688,91 @@ nav a {
     .contact-form {
         width: 90%;
     }
+/* BRAND SYSTEM */
+:root {
+    --primary: #ff4d88;
+    --dark: #0f0f0f;
+}
+
+/* HERO UPGRADE */
+.hero-content h1 {
+    font-size: 55px;
+}
+
+.tagline {
+    letter-spacing: 3px;
+    font-size: 12px;
+    color: #ffb3c6;
+}
+
+.subtitle {
+    color: #ddd;
+}
+
+/* BUTTONS */
+.hero-buttons a {
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    margin: 10px;
+}
+
+.hero-buttons a:first-child {
+    background: linear-gradient(135deg, #ff4d88, #ff1a66);
+    color: white;
+}
+
+.secondary-btn {
+    border: 1px solid white;
+    color: white;
+}
+
+/* TRUST STRIP */
+.trust {
+    background: #111;
+    color: white;
+    padding: 10px;
+}
+
+/* BADGE */
+.badge {
+    background: gold;
+    color: black;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 10px;
+}
+
+/* WHY SECTION */
+.why-box {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.why-box div {
+    background: white;
+    padding: 15px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+/* TESTIMONIAL QUOTE */
+.quote {
+    font-size: 40px;
+    color: #ff4d88;
+}
+
+/* FOOTER */
+footer {
+    background: #0f0f0f;
+    color: #ccc;
+    text-align: center;
+    padding: 40px;
+}
+
+footer h3 {
+    color: white;
+}
 }
